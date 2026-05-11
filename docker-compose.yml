@@ -1,0 +1,61 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kr5-app
+    ports:
+      - "8080:80"
+
+  graphql:
+    build:
+      context: .
+      dockerfile: Dockerfile.graphql
+    container_name: kr5-graphql
+    ports:
+      - "4000:4000"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: kr5-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  producer:
+    build:
+      context: .
+      dockerfile: Dockerfile.mq
+    container_name: kr5-producer
+    command: npm run mq:producer
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq:5672
+      - PORT=3001
+    depends_on:
+      - rabbitmq
+    ports:
+      - "3001:3001"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.mq
+    command: npm run mq:worker
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq:5672
+    depends_on:
+      - rabbitmq
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.mq
+    container_name: kr5-api
+    command: npm run api:start
+    environment:
+      - API_PORT=3002
+      - JWT_SECRET=dev_secret_change_me
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "3002:3002"

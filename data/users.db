@@ -1,0 +1,3 @@
+{"$$indexCreated":{"fieldName":"email","unique":true,"sparse":false}}
+{"email":"admin@landing.local","passwordHash":"$2a$10$i/k5N9hucVTO2xOGNt5Fuein.tWHLaaH0vEUi5MiSSug7/zUAPHJu","role":"admin","createdAt":"2026-05-07T13:07:42.034Z","_id":"HBsXJfyJJUFRk295"}
+{"email":"user28@example.com","passwordHash":"$2a$10$yyMs9.Woqbm722f.N9dkKutmAYSQlK8AcIqasOY2KBxO1.s9bukPm","role":"user","createdAt":"2026-05-07T13:07:56.516Z","_id":"IgqkNyBweuJhFfZ8"}
